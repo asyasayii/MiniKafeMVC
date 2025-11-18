@@ -1,0 +1,57 @@
+﻿@model List<MiniKafeMVC.Models.OrderItem>
+
+@{
+    ViewData["Title"] = "Sepetim";
+    decimal subtotal = 0;
+}
+
+<div class="container mt-5">
+    <h1 class="display-4 text-center mb-4">Sepet İçeriği</h1>
+
+    @if (Model != null && Model.Any())
+    {
+        <table class="table table-striped table-hover">
+            <thead>
+                <tr>
+                    <th>Ürün Adı</th>
+                    <th>Fiyat</th>
+                    <th>Miktar</th>
+                    <th>Tutar</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    decimal itemTotal = item.UnitPrice * item.Quantity;
+                    subtotal += itemTotal;
+
+                    <tr>
+      
+                        <td>@(item.Product?.Name ?? "Ürün Adı Bilinmiyor")</td>
+                        <td>@item.UnitPrice.ToString("C2")</td>
+                        <td>@item.Quantity</td>
+                        <td>@itemTotal.ToString("C2")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+        <div class="row">
+            <div class="col-md-6 offset-md-6 text-right">
+                <hr />
+                <h3>Toplam Tutar: @subtotal.ToString("C2")</h3>
+                <hr />
+
+               
+                <a asp-controller="Order" asp-action="ClearCart" class="btn btn-warning mr-2">Sepeti Temizle</a>
+                <a asp-controller="Order" asp-action="Checkout" class="btn btn-success">Siparişi Tamamla</a>
+            </div>
+        </div>
+    }
+    else
+    {  
+        <div class="alert alert-info text-center">
+            Sepetinizde henüz ürün bulunmamaktadır. <a asp-controller="Menu" asp-action="Index">Menüye dönmek için tıklayın.</a>
+        </div>
+    }
+</div>
